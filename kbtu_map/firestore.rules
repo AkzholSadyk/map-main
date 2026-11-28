@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Правила доступа KBTU Map.
+// Читать карту могут только вошедшие с подтверждённой почтой @kbtu.kz.
+// Менять карту и преподавателей — только пользователи с ролью admin.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function kbtu() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@kbtu[.]kz$');
+    }
+    function isAdmin() {
+      return kbtu()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /floors/{floorId} {
+      allow read: if kbtu();
+      allow write: if isAdmin();
+    }
+
+    match /staff/{staffId} {
+      allow read: if kbtu();
+      allow write: if isAdmin();
+    }
+
+    match /users/{uid} {
+      // свой профиль видно всегда, чужие — только админу
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // создать свой профиль можно только с ролью student
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'student';
+      // сам пользователь может менять только имя; роль меняет админ
+      allow update: if (signedIn() && request.auth.uid == uid
+                        && request.resource.data.role == resource.data.role)
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}

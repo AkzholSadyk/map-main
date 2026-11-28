@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "412873167729",
+    "project_id": "kbtu-map-app",
+    "storage_bucket": "kbtu-map-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:412873167729:android:f4cfe149732b047bb59cd0",
+        "android_client_info": {
+          "package_name": "kz.kbtu.kbtu_map"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALgDGHhnv-iMIvHnrvL8reIFpe2s4kx94"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

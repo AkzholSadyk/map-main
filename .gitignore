@@ -1,0 +1,13 @@
+# macOS / логи
+.DS_Store
+*.log
+firebase-debug.log
+
+# Сборка Flutter (kbtu_map/build — ссылка на ~/Library/Caches, см. README)
+kbtu_map/build
+kbtu_map/build */
+kbtu_map/.dart_tool/
+__pycache__/
+
+# Скриншоты планов Uni-Q — чужие материалы, только для локальной обводки
+reference/
